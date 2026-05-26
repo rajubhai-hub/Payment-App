@@ -1,0 +1,25 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8081:8080"
+    container_name: payment-backend
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "80:80"
+    container_name: payment-frontend
+
+  postgres:
+    image: postgres:15
+    container_name: payment-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: paymentdb
+    ports:
+      - "5432:5432"
